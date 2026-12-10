@@ -8,7 +8,7 @@ const SITE = {
   initiales: "KLP",
   email: "kailiip2702@hotmail.com",
   linkedin: "https://www.linkedin.com/in/ton-profil",  // À COMPLÉTER
-  github: "https://github.com/ton-pseudo",     // À COMPLÉTER
+  github: "https://github.com/kai-sisr",
   pages: [
     { href: "index.html",       label: "Accueil" },
     { href: "formation.html",   label: "Formation" },
