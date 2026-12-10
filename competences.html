@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compétences · Kaili'i Lucchini--Pierry</title>
+  <meta name="description" content="Compétences techniques et transversales de Kaili'i Lucchini--Pierry, illustrées par des exemples.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js"); const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t;</script>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Savoir-faire</p>
+        <h1>Mes <span class="gradient-text">compétences</span></h1>
+        <p class="lead">Ce que je sais faire aujourd'hui, avec pour chaque compétence un exemple concret tiré
+          de mes projets. Les niveaux évoluent au fil de la formation.</p>
+        <div class="subnav">
+          <a href="#techniques">Techniques</a>
+          <a href="#bts">Référentiel BTS SIO</a>
+          <a href="#transversales">Savoir-être</a>
+          <a href="#outils">Outils</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Techniques : ajuste data-level (0 à 100) et les exemples -->
+    <section id="techniques">
+      <div class="container">
+        <h2 class="section-title reveal">Compétences techniques</h2>
+        <div class="grid grid-2">
+          <div class="card reveal">
+            <h3>🔌 Réseaux</h3>
+            <div class="skill">
+              <div class="skill-head"><span>Adressage IP et sous-réseaux</span><span>Intermédiaire</span></div>
+              <div class="bar"><div data-level="55"></div></div>
+              <p class="example"><span class="todo">Exemple : découpage d'un réseau /24 en 4 sous-réseaux lors du TP…</span></p>
+            </div>
+            <div class="skill">
+              <div class="skill-head"><span>Configuration switch / routeur (Cisco)</span><span>Débutant</span></div>
+              <div class="bar"><div data-level="35"></div></div>
+              <p class="example">Exemple : participation au câblage réseau et à la mise en place d'équipements chez Mmicro. <span class="todo">+ un TP Packet Tracer</span></p>
+            </div>
+          </div>
+
+          <div class="card reveal">
+            <h3>🖥️ Systèmes et support</h3>
+            <div class="skill">
+              <div class="skill-head"><span>Maintenance et diagnostic de pannes</span><span>Intermédiaire</span></div>
+              <div class="bar"><div data-level="65"></div></div>
+              <p class="example">Exemple : diagnostic et résolution de pannes matérielles et logicielles chez Mmicro, dépannage des agents à la CPAM.</p>
+            </div>
+            <div class="skill">
+              <div class="skill-head"><span>Windows (poste et serveur)</span><span>Intermédiaire</span></div>
+              <div class="bar"><div data-level="60"></div></div>
+              <p class="example">Exemple : installation, configuration et mise en place de postes pour les agents de la CPAM de Montauban (stage de 7 semaines).</p>
+            </div>
+            <div class="skill">
+              <div class="skill-head"><span>Linux (Debian, ligne de commande)</span><span>Débutant</span></div>
+              <div class="bar"><div data-level="35"></div></div>
+              <p class="example"><span class="todo">Exemple : installation d'une VM Debian et commandes de base…</span></p>
+            </div>
+          </div>
+
+          <div class="card reveal">
+            <h3>🧑‍💻 Développement</h3>
+            <div class="skill">
+              <div class="skill-head"><span>HTML / CSS</span><span>Intermédiaire</span></div>
+              <div class="bar"><div data-level="65"></div></div>
+              <p class="example">Exemple : ce portfolio, conçu en HTML et CSS, responsive sur ordinateur et téléphone.</p>
+            </div>
+            <div class="skill">
+              <div class="skill-head"><span>JavaScript</span><span>Débutant</span></div>
+              <div class="bar"><div data-level="40"></div></div>
+              <p class="example">Exemple : filtres des projets, fenêtres de détail et thème clair / sombre de ce site.</p>
+            </div>
+            <div class="skill">
+              <div class="skill-head"><span><span class="todo">Python / PHP / SQL…</span></span><span>Débutant</span></div>
+              <div class="bar"><div data-level="30"></div></div>
+              <p class="example"><span class="todo">Exemple…</span></p>
+            </div>
+          </div>
+
+          <div class="card reveal">
+            <h3>🛡️ Cybersécurité</h3>
+            <div class="skill">
+              <div class="skill-head"><span>Bonnes pratiques et RGPD</span><span>Débutant</span></div>
+              <div class="bar"><div data-level="35"></div></div>
+              <p class="example">Exemple : à la CPAM, travail dans un environnement où les données de santé sont très protégées. <span class="todo">+ cours RGPD</span></p>
+            </div>
+            <div class="skill">
+              <div class="skill-head"><span>Sécurisation d'un poste</span><span>Débutant</span></div>
+              <div class="bar"><div data-level="30"></div></div>
+              <p class="example"><span class="todo">Exemple : pare-feu, antivirus, mises à jour…</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Référentiel -->
+    <section id="bts" style="background: var(--bg-2);">
+      <div class="container">
+        <h2 class="section-title reveal">Compétences du bloc 1 du BTS SIO</h2>
+        <p class="lead reveal" style="margin-bottom:1.5rem">Les six compétences communes du référentiel, et où je les ai mises en pratique.</p>
+        <div class="table-wrap reveal">
+          <table>
+            <thead><tr><th>Compétence</th><th>Où je l'ai mise en œuvre</th><th>Statut</th></tr></thead>
+            <tbody>
+              <tr><td>Gérer le patrimoine informatique</td><td><a href="projets.html">Stage CPAM</a> (gestion de parc)</td><td>En cours</td></tr>
+              <tr><td>Répondre aux incidents et aux demandes d'assistance et d'évolution</td><td><a href="projets.html">Stages CPAM et Mmicro</a></td><td>En cours</td></tr>
+              <tr><td>Développer la présence en ligne de l'organisation</td><td><a href="projets.html">Mon portfolio</a></td><td class="check">✔ Acquise</td></tr>
+              <tr><td>Travailler en mode projet</td><td><a href="projets.html">Mon portfolio</a>, <span class="todo">projet de groupe</span></td><td>En cours</td></tr>
+              <tr><td>Mettre à disposition des utilisateurs un service informatique</td><td><a href="projets.html">Stage CPAM</a> (déploiement de postes)</td><td>En cours</td></tr>
+              <tr><td>Organiser son développement professionnel</td><td>Portfolio, <a href="ccf.html#veille">veille technologique</a></td><td>En cours</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transversales -->
+    <section id="transversales">
+      <div class="container">
+        <h2 class="section-title reveal">Savoir-être</h2>
+        <div class="grid grid-3">
+          <div class="card reveal"><div class="icon">🤝</div><h3>Travail en équipe</h3><p class="example">Chez McDonald's, travail en équipe pour garantir rapidité et qualité du service.</p></div>
+          <div class="card reveal"><div class="icon">🔍</div><h3>Curiosité</h3><p class="example"><span class="todo">Exemple : tu te formes seul sur…</span></p></div>
+          <div class="card reveal"><div class="icon">🗣️</div><h3>Communication</h3><p class="example">Accueil et conseil des clients chez Gemo, assistance aux agents de la CPAM, animation avec le BAFA.</p></div>
+          <div class="card reveal"><div class="icon">📐</div><h3>Rigueur</h3><p class="example">Respect strict des normes d'hygiène HACCP chez McDonald's, gestion de caisse chez Gemo.</p></div>
+          <div class="card reveal"><div class="icon">🚀</div><h3>Autonomie</h3><p class="example">Exemple : j'ai conçu et mis en ligne ce portfolio en m'organisant seul pour respecter l'échéance.</p></div>
+          <div class="card reveal"><div class="icon">🌍</div><h3>Langues</h3><p>Français (langue maternelle), anglais et allemand <span class="todo">(niveaux ?)</span></p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Outils -->
+    <section id="outils" style="background: var(--bg-2);">
+      <div class="container reveal">
+        <h2 class="section-title">Outils que j'utilise</h2>
+        <div>
+          <span class="tag">VS Code</span><span class="tag">Git / GitHub</span><span class="tag">VirtualBox</span>
+          <span class="tag">Cisco Packet Tracer</span><span class="tag">Windows 11</span><span class="tag">Debian</span>
+          <span class="tag">Microsoft 365</span><span class="tag"><span class="todo">autres…</span></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="script.js"></script>
+</body>
+</html>

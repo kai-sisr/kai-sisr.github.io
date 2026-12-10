@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact · Kaili'i Lucchini--Pierry</title>
+  <meta name="description" content="Contacter Kaili'i Lucchini--Pierry, étudiant en BTS SIO option SISR à Dole : stage, alternance, questions.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js"); const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t;</script>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Contact</p>
+        <h1>Travaillons <span class="gradient-text">ensemble</span></h1>
+        <p class="lead">Une proposition de stage ou d'alternance, une question sur mon parcours ou un projet ?
+          Écris-moi avec le formulaire ou directement par email, je réponds en général sous 48 heures.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container contact-grid">
+        <!-- Coordonnées -->
+        <div class="reveal">
+          <h2 class="section-title">Mes coordonnées</h2>
+          <div class="contact-item">
+            <div class="icon">✉️</div>
+            <div><small>Email</small><a data-site="email" data-show-text href="#"></a></div>
+          </div>
+          <div class="contact-item">
+            <div class="icon">💼</div>
+            <div><small>LinkedIn</small><a data-site="linkedin" target="_blank" rel="noopener" href="#">Mon profil LinkedIn</a></div>
+          </div>
+          <div class="contact-item">
+            <div class="icon">🐙</div>
+            <div><small>GitHub</small><a data-site="github" target="_blank" rel="noopener" href="#">Mes dépôts GitHub</a></div>
+          </div>
+          <div class="contact-item">
+            <div class="icon">📍</div>
+            <div><small>Localisation</small>Dole et Pontarlier (Franche-Comté)</div>
+          </div>
+          <div class="contact-item">
+            <div class="icon">🔎</div>
+            <div><small>Je recherche</small><span class="todo">Un stage de 1<sup>re</sup> année (mai-juin 2027) en systèmes et réseaux</span></div>
+          </div>
+          <div class="btn-row">
+            <a href="assets/docs/CV_Kailii_Lucchini-Pierry.pdf" class="btn btn-ghost" download>📄 Télécharger mon CV</a>
+          </div>
+        </div>
+
+        <!-- Formulaire -->
+        <div class="card reveal">
+          <h2 class="section-title">Envoyer un message</h2>
+          <form id="contact-form" novalidate>
+            <div class="form-row">
+              <div><label for="nom">Nom et prénom *</label><input id="nom" name="nom" required autocomplete="name"></div>
+              <div><label for="email">Email *</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+            </div>
+            <div class="form-row">
+              <div><label for="organisation">Entreprise / organisation</label><input id="organisation" name="organisation" autocomplete="organization"></div>
+              <div>
+                <label for="sujet">Sujet *</label>
+                <select id="sujet" name="sujet" required>
+                  <option value="">Choisir…</option>
+                  <option>Proposition de stage</option>
+                  <option>Proposition d'alternance</option>
+                  <option>Question sur un projet</option>
+                  <option>Autre</option>
+                </select>
+              </div>
+            </div>
+            <div><label for="message">Message *</label><textarea id="message" name="message" required minlength="10"></textarea></div>
+            <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+            <button class="btn btn-primary" type="submit">Envoyer ✉️</button>
+            <p class="form-status" id="form-status" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="script.js"></script>
+  <script>
+    /* Formulaire : si FORM_ENDPOINT est rempli (ex. lien Formspree "https://formspree.io/f/xxxx"),
+       le message est envoyé directement. Sinon, il ouvre la messagerie du visiteur. */
+    const FORM_ENDPOINT = "";
+
+    const form = document.getElementById("contact-form");
+    const status = document.getElementById("form-status");
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      status.className = "form-status";
+      if (!form.checkValidity()) {
+        status.textContent = "Merci de remplir tous les champs obligatoires (*) avec un email valide.";
+        status.classList.add("err");
+        form.reportValidity();
+        return;
+      }
+      const d = Object.fromEntries(new FormData(form));
+      if (!FORM_ENDPOINT) {
+        const body = `${d.message}\n\n${d.nom}${d.organisation ? " · " + d.organisation : ""}\n${d.email}`;
+        location.href = `mailto:${SITE.email}?subject=${encodeURIComponent("[Portfolio] " + d.sujet)}&body=${encodeURIComponent(body)}`;
+        status.textContent = "Ta messagerie s'ouvre avec le message prêt à envoyer.";
+        status.classList.add("ok");
+        return;
+      }
+      status.textContent = "Envoi en cours…";
+      try {
+        const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(form) });
+        if (!r.ok) throw new Error();
+        form.reset();
+        status.textContent = "Merci, ton message a bien été envoyé ! Je te réponds rapidement.";
+        status.classList.add("ok");
+      } catch {
+        status.textContent = "L'envoi n'a pas fonctionné. Tu peux m'écrire directement à " + SITE.email;
+        status.classList.add("err");
+      }
+    });
+  </script>
+</body>
+</html>

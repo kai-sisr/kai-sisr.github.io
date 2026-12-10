@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projets · Kaili'i Lucchini--Pierry</title>
+  <meta name="description" content="Les projets réalisés par Kaili'i Lucchini--Pierry en BTS SIO : réseau, systèmes, développement, cybersécurité.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js"); const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t;</script>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Réalisations</p>
+        <h1>Mes <span class="gradient-text">projets</span></h1>
+        <p class="lead">Les projets et TP que j'ai menés pendant ma formation et à titre personnel.
+          Clique sur un projet pour voir le contexte, les étapes, les captures et ce que j'en ai retenu.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="filters" id="filters">
+          <button class="filter-btn active" data-cat="tous">Tous</button>
+          <button class="filter-btn" data-cat="reseau">Réseau</button>
+          <button class="filter-btn" data-cat="systeme">Systèmes</button>
+          <button class="filter-btn" data-cat="dev">Développement</button>
+          <button class="filter-btn" data-cat="securite">Cybersécurité</button>
+          <button class="filter-btn" data-cat="web">Web</button>
+        </div>
+        <div class="grid grid-3" id="projects"></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="project-dialog">
+    <div class="dialog-inner" id="dialog-content"></div>
+  </dialog>
+
+  <footer id="site-footer"></footer>
+  <script src="projets.js"></script>
+  <script src="script.js"></script>
+  <script>
+    const grid = document.getElementById("projects");
+    const dialog = document.getElementById("project-dialog");
+    const content = document.getElementById("dialog-content");
+    const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const todo = s => esc(s).replace(/À COMPLÉTER/g, '<span class="todo">À COMPLÉTER</span>');
+    const list = arr => `<ul>${(arr || []).map(x => `<li>${todo(x)}</li>`).join("")}</ul>`;
+
+    function render(cat) {
+      grid.innerHTML = PROJETS.map((p, i) => ({ p, i }))
+        .filter(({ p }) => cat === "tous" || p.categorie === cat)
+        .map(({ p, i }) => `
+          <article class="card project-card">
+            <div class="thumb">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.titre)}">` : p.icone}</div>
+            <div class="body">
+              <small class="tl-date">${todo(p.date)}</small>
+              <h3>${esc(p.titre)}</h3>
+              <p>${todo(p.resume)}</p>
+              <div>${p.technos.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+              <button class="btn btn-ghost" data-i="${i}">Voir le détail →</button>
+            </div>
+          </article>`).join("") || `<p class="lead">Aucun projet dans cette catégorie pour l'instant.</p>`;
+    }
+
+    function open(i) {
+      const p = PROJETS[i];
+      content.innerHTML = `
+        <button class="icon-btn dialog-close" onclick="document.getElementById('project-dialog').close()" aria-label="Fermer">✕</button>
+        <p class="eyebrow">${todo(p.date)}</p>
+        <h2>${p.icone} ${esc(p.titre)}</h2>
+        <div>${p.technos.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+        <h4>Contexte</h4><p>${todo(p.contexte)}</p>
+        <h4>Objectifs</h4>${list(p.objectifs)}
+        <h4>Étapes de réalisation</h4>${list(p.etapes)}
+        <h4>Résultat</h4><p>${todo(p.resultat)}</p>
+        <h4>Captures</h4>
+        <div class="gallery">${(p.captures || []).map(c => `
+          <figure>${c.src ? `<img src="${esc(c.src)}" alt="${esc(c.legende)}">` : `<div class="ph">📷 capture à ajouter</div>`}
+          <figcaption>${esc(c.legende)}</figcaption></figure>`).join("")}</div>
+        <h4>Ce que j'ai appris</h4><p>${todo(p.appris)}</p>
+        <h4>Compétences BTS SIO mobilisées</h4>
+        <div>${(p.competences || []).map(c => `<span class="tag green">${esc(c)}</span>`).join("")}</div>
+        ${p.lien ? `<div class="btn-row"><a class="btn btn-primary" href="${esc(p.lien)}" target="_blank" rel="noopener">Voir le projet ↗</a></div>` : ""}`;
+      dialog.showModal();
+    }
+
+    grid.addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b) open(+b.dataset.i); });
+    dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
+    document.getElementById("filters").addEventListener("click", e => {
+      const b = e.target.closest(".filter-btn"); if (!b) return;
+      document.querySelectorAll(".filter-btn").forEach(x => x.classList.toggle("active", x === b));
+      render(b.dataset.cat);
+    });
+    render("tous");
+  </script>
+</body>
+</html>
