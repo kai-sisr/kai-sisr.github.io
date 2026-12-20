@@ -7,7 +7,6 @@ const SITE = {
   nom: "Kaili'i Lucchini--Pierry",
   initiales: "KLP",
   email: "kailiip2702@hotmail.com",
-  linkedin: "https://www.linkedin.com/in/ton-profil",  // À COMPLÉTER
   github: "https://github.com/kai-sisr",
   pages: [
     { href: "index.html",       label: "Accueil" },
@@ -50,7 +49,6 @@ function buildFooter() {
       <span>© ${new Date().getFullYear()} ${SITE.nom} · Étudiant en BTS SIO</span>
       <div class="socials">
         <a href="mailto:${SITE.email}">Email</a>
-        <a href="${SITE.linkedin}" target="_blank" rel="noopener">LinkedIn</a>
         <a href="${SITE.github}" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>`;
