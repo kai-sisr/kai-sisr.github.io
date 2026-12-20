@@ -51,6 +51,8 @@
     const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
     const todo = s => esc(s).replace(/À COMPLÉTER/g, '<span class="todo">À COMPLÉTER</span>');
     const list = arr => `<ul>${(arr || []).map(x => `<li>${todo(x)}</li>`).join("")}</ul>`;
+    const section = (title, html, ok) => ok ? `<h4>${title}</h4>${html}` : "";
+    const caps = p => (p.captures || []).filter(c => c.src);
 
     function render(cat) {
       grid.innerHTML = PROJETS.map((p, i) => ({ p, i }))
@@ -75,15 +77,14 @@
         <p class="eyebrow">${todo(p.date)}</p>
         <h2>${p.icone} ${esc(p.titre)}</h2>
         <div>${p.technos.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
-        <h4>Contexte</h4><p>${todo(p.contexte)}</p>
-        <h4>Objectifs</h4>${list(p.objectifs)}
-        <h4>Étapes de réalisation</h4>${list(p.etapes)}
-        <h4>Résultat</h4><p>${todo(p.resultat)}</p>
-        <h4>Captures</h4>
-        <div class="gallery">${(p.captures || []).map(c => `
-          <figure>${c.src ? `<img src="${esc(c.src)}" alt="${esc(c.legende)}">` : `<div class="ph">📷 capture à ajouter</div>`}
-          <figcaption>${esc(c.legende)}</figcaption></figure>`).join("")}</div>
-        <h4>Ce que j'ai appris</h4><p>${todo(p.appris)}</p>
+        ${section("Contexte", `<p>${todo(p.contexte)}</p>`, p.contexte)}
+        ${section("Objectifs", list(p.objectifs), (p.objectifs || []).length)}
+        ${section("Étapes de réalisation", list(p.etapes), (p.etapes || []).length)}
+        ${section("Résultat", `<p>${todo(p.resultat)}</p>`, p.resultat)}
+        ${section("Captures", `<div class="gallery">${caps(p).map(c => `
+          <figure><img src="${esc(c.src)}" alt="${esc(c.legende)}">
+          <figcaption>${esc(c.legende)}</figcaption></figure>`).join("")}</div>`, caps(p).length)}
+        ${section("Ce que j'ai appris", `<p>${todo(p.appris)}</p>`, p.appris)}
         <h4>Compétences BTS SIO mobilisées</h4>
         <div>${(p.competences || []).map(c => `<span class="tag green">${esc(c)}</span>`).join("")}</div>
         ${p.lien ? `<div class="btn-row"><a class="btn btn-primary" href="${esc(p.lien)}" target="_blank" rel="noopener">Voir le projet ↗</a></div>` : ""}`;
